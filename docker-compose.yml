@@ -1,0 +1,17 @@
+services:
+  mural-rrhh:
+    build: .
+    image: mural-rrhh:latest
+    container_name: mural-rrhh
+    restart: unless-stopped
+    ports:
+      - "8080:3000"            # cambiá 8080 si ese puerto ya está en uso en tu servidor
+    environment:
+      - TZ=America/Argentina/Buenos_Aires
+      - COOKIE_SECURE=false    # poné true cuando lo publiques con HTTPS
+      - SESSION_HOURS=12
+    volumes:
+      - mural-data:/data       # acá quedan guardados todos los datos (mural.json)
+
+volumes:
+  mural-data:

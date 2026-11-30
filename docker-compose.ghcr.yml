@@ -1,0 +1,18 @@
+# Alternativa: usar la imagen que GitHub construye automáticamente (ver README, opción B).
+# Reemplazá TU_USUARIO_GITHUB por tu usuario u organización de GitHub (en minúsculas).
+services:
+  mural-rrhh:
+    image: ghcr.io/TU_USUARIO_GITHUB/mural-rrhh:latest
+    container_name: mural-rrhh
+    restart: unless-stopped
+    ports:
+      - "8080:3000"
+    environment:
+      - TZ=America/Argentina/Buenos_Aires
+      - COOKIE_SECURE=false
+      - SESSION_HOURS=12
+    volumes:
+      - mural-data:/data
+
+volumes:
+  mural-data:
